@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetSpeak</title>
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <audio id="message-sound" src="/sounds/message.mp3" preload="auto"></audio>
+    <audio id="join-sound" src="/sounds/join.mp3" preload="auto"></audio>
+    <audio id="leave-sound" src="/sounds/leave.mp3" preload="auto"></audio>
+    <audio id="click-sound" src="/sounds/click.mp3" preload="auto"></audio>
+
+       <!-- Landing View -->
+     <div id="landing-view">
+        <div class="login-card">
+            <audio id="bg-login" src="/assets/bg-login.mp3" preload="auto" loop autoplay></audio>
+            <h2>Welcome to NetSpeak</h2>
+            <p><q>A small, old-school café on the internet where conversations come and go like passing clouds.</q></p>
+            
+            <div class="field-label">Nickname</div>
+            <input type="text" id="nickname-input" placeholder="Enter your nickname" required>
+            
+            <div class="field-label">Flair (e.g. #nightowl)</div>
+            <input type="text" id="flair-input" placeholder="Optional flair" maxlength="25">
+            
+            <button id="enter-button">Enter the café</button>
+            <p style="margin-top: 10px; color: var(--text-muted);">No accounts, no history. Just strangers chatting.</p>
+        </div>
+    </div>
+
+    <!-- Main Application Window -->
+    <div class="main-window" id="chat-view">
+        <!-- Title Bar -->
+        <div class="title-bar">
+            <div class="app-name">
+                <i class="ri-contrast-2-line"></i>
+                NetSpeak - The old-school chatroom 
+            </div>
+            <div class="status-time" id="status-time">12:00 PM</div>
+        </div>
+
+        <!-- Menu Bar -->
+        <div class="menu-bar">
+            <div id="current-user-session" style="display: none;"></div>
+            <div class="menu-item" id="change-nickname-btn">Change Nickname</div>
+            <div class="menu-item" id="create-circle-btn">Create/Share Circle</div>
+            <div class="menu-item" id="about-btn">NetSpeak/About</div>
+            <div class="menu-item" id="collaborate-btn">Collaborate</div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Left: Chat Pane -->
+            <div class="chat-pane">
+                <div id="user-list-toggle-btn" class="user-list-toggle-desktop">❒</div>
+                <div class="messages" id="message-container">
+                    <!-- Messages will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Right: User List -->
+            <div class="user-list" id="user-list-panel">
+                <div class="user-list-header" id="user-list-header">0 Users >> 0 Ignored</div>
+                <div class="users" id="user-list">
+                    <!-- Users will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Control Bar -->
+        <div class="control-bar">
+            <div id="reply-indicator"></div>
+            <div class="top-controls">
+                <div class="font-controls">
+                    <span>Fonts</span>
+                    <select id="font-family-select">
+                        <option value="Courier New" selected>Courier New</option>
+                        <option value="Tahoma">Tahoma</option>
+                        <option value="var(--font-chat-special)">Special Elite</option>
+                        <option value="var(--font-chat-hand)">Patrick Hand</option>
+                        <option value="Arial">Arial</option>
+                        <option value="Verdana">Verdana</option>
+                    </select>
+                    <select id="font-size-select">
+                        <option value="1em">10</option>
+                        <option value="1.2em">12</option>
+                        <option value="1.4em">14</option>
+                    </select>
+                    <p><em>`tap`<i class="ri-reply-line"></i></em> the message to reply</p>
+                </div>
+                <div class="style-controls">
+                    <button class="style-button" id="bold-btn"><b>B</b></button>
+                    <button class="style-button" id="italic-btn"><i>I</i></button>
+                    <button class="style-button" id="underline-btn"><u>U</u></button>
+                    <button class="emote-button" id="emote-picker-btn">😊</button>
+                </div>
+            </div>
+            <div class="bottom-controls">
+                <div class="mini-buttons">
+                    <button class="mini-btn" id="join-room-btn-open">Change Room</button>
+                </div>
+                <div class="message-controls">
+                    <input type="text" id="message-input" placeholder="Say something...">
+                    <button id="send-button">Send</button>
+                </div>
+                <div class="scroll-toggle">
+                    <input type="checkbox" id="scroll-on-checkbox" checked>
+                    <label for="scroll-on-checkbox">Scroll On</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Join Room Modal -->
+    <div class="modal-overlay" id="join-room-modal">
+        <div class="modal">
+            <div class="modal-titlebar">
+                <span>Join a Room</span>
+                <button class="modal-close-btn" data-target-modal="join-room-modal">&times;</button>
+            </div>
+            <div class="modal-content">
+                <div class="join-help-pane">
+                    <p>Welcome to NetSpeak!</p>
+                    <p>Select a category and then choose a room to join.</p>
+                    <p class="red-warning">* This feature isn't live yet. Currently it's on under development. For now,
+                        you can use
+                        <b>"Create/Share Circle"</b> to generate a link and share it with your friends so you all can
+                        jump in and
+                        chat together : )
+                    </p>
+                </div>
+                <div class="join-category-pane">
+                    <div class="category-tree">
+                        <ul>
+                            <li>&#128193; General</li>
+                            <li>&#128193; Hobbies</li>
+                            <li>&#128193; Tech</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="join-rooms-pane">
+                    <div class="rooms-list-container">
+                        <ul class="room-list">
+                            <li>#cafe</li>
+                            <li>#lounge</li>
+                            <li>#library</li>
+                        </ul>
+                    </div>
+                    <button id="go-to-room-btn">Go to Room</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emote Picker Modal -->
+    <div class="modal-overlay" id="emote-picker-modal">
+        <div class="modal">
+            <div class="modal-titlebar">
+                <span>Emotes</span>
+                <button class="modal-close-btn" data-target-modal="emote-picker-modal">&times;</button>
+            </div>
+            <div class="modal-content" id="emote-grid">
+                <!-- Emotes will be populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Circle Share Modal -->
+    <div class="modal-overlay" id="share-circle-modal">
+        <div class="modal">
+            <div class="modal-titlebar">
+                <span>Share this Circle</span>
+                <button class="modal-close-btn" data-target-modal="share-circle-modal">&times;</button>
+            </div>
+            <div class="modal-content">
+                <p>Create your own circle & invite others with this link:</p>
+                <input type="text" id="share-link-input" readonly>
+                <button id="copy-link-btn">Copy Link</button>
+                <hr>
+                <button id="new-circle-btn">Create a New Circle</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Context Menu -->
+    <div id="user-context-menu">
+        <div data-action="pm">Private Message</div>
+        <div data-action="profile">View Profile</div>
+        <div data-action="ignore">Ignore</div>
+    </div>
+
+    <!-- About Modal -->
+    <div class="modal-overlay" id="about-modal">
+        <div class="modal">
+            <div class="modal-titlebar">
+                <span>About NetSpeak</span>
+                <button class="modal-close-btn" data-target-modal="about-modal">&times;</button>
+            </div>
+            <div class="modal-content">
+                <h2><strong>The Story behind NetSpeak</strong></h2>
+                <p>
+                    I built NetSpeak because I missed the simplicity of the early internet those small,
+                    no-pressure chatrooms from the 2000s where anyone could drop in, choose a nickname, talk for a
+                    while, and disappear again without leaving a trail behind. No accounts, no profiles, no
+                    algorithms watching over you. Just a quiet corner of the web where people could speak freely.
+                </p>
+                <p>
+                    From a technical side, I wanted to keep things as lightweight and open as possible.
+                    There is no database, no message history, and nothing stored permanently. Everything you see
+                    here exists only in memory while you're connected. Once you leave, it's gone. This public
+                    version runs on Render, so standard access logs may still exist on their end, but the chat
+                    itself doesn't keep anything. If someone needs stronger privacy or even Tor-level anonymity,
+                    I've made the entire source code available so anyone can run it on their own machine.
+                </p>
+                <p>
+                    NetSpeak isn't meant to be a secure or encrypted messaging service just a small,
+                    old-school café on the internet where conversations come and go like passing clouds.
+                    I hope you enjoy your time here.
+                </p>
+                <p>Now grab a cup of coffee and enjoy : )</p>
+
+                <p style="margin-top: 1.2em; font-size: 0.95em; opacity: 0.85; color: var(--system-red);">
+                    <strong>Friendly reminder:</strong> please don't use this chat for illegal or harmful content.
+                    Each person is responsible for what they post here, and this platform cannot take
+                    responsibility for anyone's actions.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Collaborate Modal -->
+    <div class="modal-overlay" id="collaborate-modal">
+        <div class="modal">
+            <div class="modal-titlebar">
+                <span>Collaborate</span>
+                <button class="modal-close-btn" data-target-modal="collaborate-modal">&times;</button>
+            </div>
+           <div class="modal-content">
+                <h3>Interested in collaborating on NetSpeak?</h3>
+                <p>
+                    Follow me on Github !
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
