@@ -138,7 +138,7 @@ This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) f
 
 ---
 <div align="center">
-### ⭐ If you found this project helpful, please consider giving it a star!
+**### ⭐ If you found this project helpful, please consider giving it a star!**
 
 </div>
 
