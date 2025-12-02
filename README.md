@@ -73,10 +73,12 @@ NetSpeak serves as a sophisticated communication bridge, combining the nostalgic
 ## 📸 Visual Showcase
 
 > 🖼️ **Main Chat Interface**  
-> *Screenshot showcasing the retro-styled chat experience*
-
+> ![NetSpeak Chat Screenshot](./chat-room-previews/pc-1.jpg)
+> ![NetSpeak Chat Screenshot 2](./chat-room-previews/pc-2.png)
+> 
+ --- IGNORE ---
 > 🎬 **Additional Views**  
-> *GIF or additional screenshots demonstrating mobile layout and features*
+> ![NetSpeak Mobile Screenshot](./chat-room-previews/phn-1.jpg)
 
 ## 🤖 Built with Kiro AI
 
@@ -101,7 +103,7 @@ This project was engineered for the **Kiroween Hackathon 2025** using **Kiro**, 
 
 **1️⃣ Clone the Repository**
 ```bash
-git clone [Your Repository URL]
+git clone https://github.com/ASaha-os/Netspeak-pvt
 cd NetSpeak
 ```
 
@@ -135,17 +137,7 @@ We welcome contributions! Here's how to help:
 This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
 
 ---
-
 <div align="center">
-
-## 📧 Get in Touch
-
-**[Your Name]** — [Your Email Address]
-
-**Repository:** [Your Repository URL]
-
----
-
 ### ⭐ If you found this project helpful, please consider giving it a star!
 
 </div>
