@@ -90,7 +90,7 @@ This project was engineered for the **Kiroween Hackathon 2025** using **Kiro**, 
 - 🚀 AI Autopilot amplifies development velocity
 - 🔍 Proactive error identification and correction
 
-**📅 Hackathon Date:** October 2025
+**📅 Hackathon Date:** October-December 2025
 
 ## ⚙️ Installation & Setup Guide
 
@@ -119,6 +119,9 @@ npm start
 
 **4️⃣ Access the Application**
 Navigate to `http://localhost:3000` in your browser. Open multiple tabs/windows to test real-time chat functionality!
+
+**5️⃣ Workflow Diagram**
+![Workflow Diagram](./public/pics/readme-2.png)
 
 ## 🤝 Contributing
 
