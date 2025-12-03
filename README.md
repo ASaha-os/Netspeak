@@ -26,7 +26,7 @@ NetSpeak serves as a sophisticated communication bridge, combining the nostalgic
 
 | 📌 Component | 📍 Location |
 |:---|:---|
-| **Live Demonstration** | Coming Soon 🔜 |
+| **Live Demonstration** | https://www.youtube.com/watch?v=q4yXgCqNue4 |
 | **Project Presentation** | Kiroween Hackathon 2025 |
 
 ## ✨ Core Features
